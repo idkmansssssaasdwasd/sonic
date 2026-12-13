@@ -76,9 +76,9 @@ public final class Wheel {
             p.connection.send(new ClientboundSetSubtitleTextPacket(sub));
             p.connection.send(new ClientboundSetTitleTextPacket(title));
             if (landed) {
-                p.playNotifySound(SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 1.0f, 0.8f);
+                p.level().playSound(null, p.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.MASTER, 1.0f, 0.8f);
             } else {
-                p.playNotifySound(SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.MASTER, 0.5f,
+                p.level().playSound(null, p.blockPosition(), SoundEvents.EXPERIENCE_ORB_PICKUP, SoundSource.MASTER, 0.5f,
                         0.6f + 0.9f * step / totalSteps);
             }
         }

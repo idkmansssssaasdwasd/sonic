@@ -24,10 +24,10 @@ public class NightmareNightMod implements ModInitializer {
         // Nightmare night is unskippable: nobody can sleep while it is running.
         EntitySleepEvents.ALLOW_SLEEPING.register((player, sleepingPos) -> {
             if (NightmareManager.blocksSleep()) {
-                player.displayClientMessage(
+                // In 1.21.11 BedSleepingProblem is a record: the message is shown to the player by vanilla.
+                return new Player.BedSleepingProblem(
                         Component.literal("Nightmare night is unskippable - you cannot sleep.")
-                                .withStyle(ChatFormatting.DARK_RED), true);
-                return Player.BedSleepingProblem.NOT_POSSIBLE_NOW;
+                                .withStyle(ChatFormatting.DARK_RED));
             }
             return null;
         });

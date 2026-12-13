@@ -407,7 +407,7 @@ public final class NightmareManager {
 
     private static void playAll(MinecraftServer server, net.minecraft.sounds.SoundEvent sound, float vol, float pitch) {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
-            p.playNotifySound(sound, SoundSource.MASTER, vol, pitch);
+            p.level().playSound(null, p.blockPosition(), sound, SoundSource.MASTER, vol, pitch);
         }
     }
 
